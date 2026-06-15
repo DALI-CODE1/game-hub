@@ -1,7 +1,9 @@
-import { Card, Image, Text, Heading } from "@chakra-ui/react";
+import { Card, Image, Text, Heading, HStack } from "@chakra-ui/react";
 import { Game } from "../hooks/useGames";
 import { RatingGroup } from "@chakra-ui/react";
 import PlatformIconList from "./PlatformIconList";
+import CriticScore from "./CriticScore"
+
 
 interface Props {
   game: Game;
@@ -20,16 +22,17 @@ const GameCard = ({ game }: Props) => {
           {game.name} ({game.released})
         </Heading>
         <Card.Description>
+            <HStack justify='space-between'>
             <PlatformIconList platforms={game.parent_platforms.map(p=>p.platform)}/>
+            <CriticScore score={game.metacritic}/>
+            </HStack>
         </Card.Description>
+      </Card.Body>
+      <Card.Footer>
         <RatingGroup.Root readOnly  count={5} defaultValue={game.rating} size="md" gap="4">
           <RatingGroup.HiddenInput />
           <RatingGroup.Control />
         </RatingGroup.Root>
-      </Card.Body>
-      {/* 3. Footer: Great for buttons or ratings */}
-      <Card.Footer>
-        {/* Can add extra info here, like a platform list later! */}
       </Card.Footer>
     </Card.Root>
   );

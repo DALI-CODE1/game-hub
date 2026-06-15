@@ -16,6 +16,7 @@ export interface Game {
   released:string;
   parent_platforms: { platform: Platform }[];
   rating:number;
+  metacritic:number;
 }
 
 interface FetchGamesResponse {
