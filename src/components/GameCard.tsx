@@ -3,7 +3,7 @@ import { Game } from "../hooks/useGames";
 import { RatingGroup } from "@chakra-ui/react";
 import PlatformIconList from "./PlatformIconList";
 import CriticScore from "./CriticScore"
-
+import getCroppedImageUrl from "@/services/image-url";
 
 interface Props {
   game: Game;
@@ -14,7 +14,7 @@ const GameCard = ({ game }: Props) => {
     <Card.Root width="300px" borderRadius={10} overflow="hidden">
       {/* 1. Header: for the Image */}
       <Card.Header p={0}>
-        <Image src={game.background_image} alt={game.name} />
+        <Image src={getCroppedImageUrl(game.background_image)} alt={game.name} />
       </Card.Header>
       {/* 2. Body: For the Title or other game info */}
       <Card.Body>
