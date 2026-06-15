@@ -1,6 +1,7 @@
 import { Card, Image, Text, Heading } from "@chakra-ui/react";
 import { Game } from "../hooks/useGames";
 import { RatingGroup } from "@chakra-ui/react";
+import PlatformIconList from "./PlatformIconList";
 
 interface Props {
   game: Game;
@@ -19,7 +20,7 @@ const GameCard = ({ game }: Props) => {
           {game.name} ({game.released})
         </Heading>
         <Card.Description>
-          {game.platforms?.map((platform) => platform.platform.name).join(", ")}
+            <PlatformIconList platforms={game.parent_platforms.map(p=>p.platform)}/>
         </Card.Description>
         <RatingGroup.Root readOnly  count={5} defaultValue={game.rating} size="md" gap="4">
           <RatingGroup.HiddenInput />
