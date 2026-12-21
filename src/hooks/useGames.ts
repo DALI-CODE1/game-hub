@@ -23,7 +23,7 @@ interface FetchGamesResponse {
   results: Game[];
 }
 
-const useGames = () => {
+const useGames = (genreId?: number) => {
   const [games, setGames] = useState<Game[]>([]);
   const [error, setError] = useState("");
   const [isLoading, setLoading] = useState(false);
@@ -31,8 +31,13 @@ const useGames = () => {
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
+    setError("");
+    setGames([]);
     apiClient
-      .get<FetchGamesResponse>("/games", { signal: controller.signal })
+      .get<FetchGamesResponse>("/games", {
+        params: { genres: genreId },
+        signal: controller.signal,
+      })
       .then((res) => {
         setGames(res.data.results);
         setLoading(false);
@@ -43,7 +48,7 @@ const useGames = () => {
         setLoading(false);
       });
     return () => controller.abort();
-  }, []);
+  }, [genreId]);
 
   return { games, error ,isLoading};
 };

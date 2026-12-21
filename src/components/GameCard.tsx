@@ -21,12 +21,10 @@ const GameCard = ({ game }: Props) => {
         <Heading fontSize="2xl">
           {game.name} ({game.released})
         </Heading>
-        <Card.Description>
-            <HStack justify='space-between'>
-            <PlatformIconList platforms={game.parent_platforms.map(p=>p.platform)}/>
+        <HStack justify="space-between">
+            <PlatformIconList platforms={game.parent_platforms.map((p) => p.platform)} />
             <CriticScore score={game.metacritic}/>
-            </HStack>
-        </Card.Description>
+        </HStack>
       </Card.Body>
       <Card.Footer>
         <RatingGroup.Root readOnly  count={5} defaultValue={game.rating} size="md" gap="4">
