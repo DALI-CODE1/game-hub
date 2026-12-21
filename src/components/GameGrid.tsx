@@ -1,4 +1,4 @@
-import { SimpleGrid, Text } from "@chakra-ui/react";
+import { Heading, SimpleGrid, Text } from "@chakra-ui/react";
 import useGames from "../hooks/useGames";
 import GameCard from "./GameCard";
 import GameCardSkeleton from "./GameCardSkeleton";
@@ -25,10 +25,19 @@ const GameGrid = ({
     ordering,
     searchText,
   );
+  const selectedFilters = [selectedPlatform?.name, selectedGenre?.name].filter(
+    Boolean,
+  );
+  const heading = searchText
+    ? `Search results for "${searchText}"`
+    : selectedFilters.length
+      ? `${selectedFilters.join(" ")} Games`
+      : "Games";
   const skeletons = [1, 2, 3, 4, 5, 6, 7, 8 , 9 , 10 , 11 , 12 ,13 ,14 , 15 , 16 , 17 , 18 , 19 , 20 , 21 , 23 , 24 , 25 , 26 ,27 , 28 , 29];
 
   return (
     <>
+      <Heading fontSize="3xl">{heading}</Heading>
       {error && <Text>{error}</Text>}
       <SimpleGrid columns={{ sm: 1, lg: 3, md: 2, xl: 4 }} gap={5}>
         {isLoading &&
