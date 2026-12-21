@@ -1,4 +1,4 @@
-import { Button, Heading, List, Spinner, Text } from "@chakra-ui/react";
+import { NativeSelect, Spinner, Text } from "@chakra-ui/react";
 import useData from "@/hooks/useData";
 import type { Platform } from "@/hooks/useGames";
 
@@ -11,42 +11,38 @@ function PlatformSelector({ selectedPlatform, onSelectPlatform }: Props) {
   const { data: platforms, error, isLoading } =
     useData<Platform>("/platforms/lists/parents");
 
+  if (isLoading) return <Spinner />;
+  if (error) return <Text>{error}</Text>;
+
   return (
-    <>
-      <Heading size="md" marginY={3}>
-        Platforms
-      </Heading>
-      {isLoading && <Spinner />}
-      {error && <Text>{error}</Text>}
-      {!isLoading && !error && (
-        <List.Root>
-          <List.Item paddingY="5px">
-            <Button
-              fontSize="lg"
-              variant="plain"
-              fontWeight={selectedPlatform ? "normal" : "bold"}
-              onClick={() => onSelectPlatform(null)}
-            >
-              All platforms
-            </Button>
-          </List.Item>
-          {platforms.map((platform) => (
-            <List.Item key={platform.id} paddingY="5px">
-              <Button
-                fontSize="lg"
-                variant="plain"
-                fontWeight={
-                  selectedPlatform?.id === platform.id ? "bold" : "normal"
-                }
-                onClick={() => onSelectPlatform(platform)}
-              >
-                {platform.name}
-              </Button>
-            </List.Item>
-          ))}
-        </List.Root>
-      )}
-    </>
+    <NativeSelect.Root size="lg" width="260px">
+      <NativeSelect.Field
+        value={selectedPlatform?.id ?? ""}
+        onChange={(event) => {
+          const platform = platforms.find(
+            (item) => item.id === Number(event.target.value),
+          );
+          onSelectPlatform(platform ?? null);
+        }}
+        fontSize="xl"
+        fontWeight="semibold"
+        height="60px"
+        bg="gray.800"
+        color="white"
+        borderColor="transparent"
+        borderRadius="xl"
+        paddingX={5}
+        cursor="pointer"
+      >
+        <option value="">Platforms</option>
+        {platforms.map((platform) => (
+          <option key={platform.id} value={platform.id}>
+            {platform.name}
+          </option>
+        ))}
+      </NativeSelect.Field>
+      <NativeSelect.Indicator />
+    </NativeSelect.Root>
   );
 }
 
