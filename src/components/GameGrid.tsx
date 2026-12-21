@@ -4,17 +4,19 @@ import GameCard from "./GameCard";
 import GameCardSkeleton from "./GameCardSkeleton";
 import GameCardContainer from "./GameCardContainer";
 import type { Genre } from "@/hooks/useData";
-import type { Platform } from "@/hooks/useGames";
+import type { GameOrdering, Platform } from "@/hooks/useGames";
 
 interface Props {
   selectedGenre: Genre | null;
   selectedPlatform: Platform | null;
+  ordering: GameOrdering;
 }
 
-const GameGrid = ({ selectedGenre, selectedPlatform }: Props) => {
+const GameGrid = ({ selectedGenre, selectedPlatform, ordering }: Props) => {
   const { games, error, isLoading } = useGames(
     selectedGenre?.id,
     selectedPlatform?.id,
+    ordering,
   );
   const skeletons = [1, 2, 3, 4, 5, 6, 7, 8 , 9 , 10 , 11 , 12 ,13 ,14 , 15 , 16 , 17 , 18 , 19 , 20 , 21 , 23 , 24 , 25 , 26 ,27 , 28 , 29];
 

@@ -1,17 +1,19 @@
 import { useState } from "react";
-import { Grid, GridItem, VStack } from "@chakra-ui/react";
+import { Grid, GridItem, HStack, VStack } from "@chakra-ui/react";
 import NavBar from "./components/NavBar";
 import GameGrid from "./components/GameGrid";
 import GenreList from "./components/GenreList";
+import OrderBySelector from "./components/OrderBySelector";
 import PlatformSelector from "./components/PlatformSelector";
 import type { Genre } from "@/hooks/useData";
-import type { Platform } from "@/hooks/useGames";
+import type { GameOrdering, Platform } from "@/hooks/useGames";
 
 const App = () => {
   const [selectedGenre, setSelectedGenre] = useState<Genre | null>(null);
   const [selectedPlatform, setSelectedPlatform] = useState<Platform | null>(
     null,
   );
+  const [ordering, setOrdering] = useState<GameOrdering>("");
   return (
     <Grid
       templateAreas={{
@@ -34,13 +36,17 @@ const App = () => {
       </GridItem>
       <GridItem area="main">
         <VStack align="stretch" gap={5}>
-          <PlatformSelector
-            selectedPlatform={selectedPlatform}
-            onSelectPlatform={setSelectedPlatform}
-          />
+          <HStack gap={5} flexWrap="wrap">
+            <PlatformSelector
+              selectedPlatform={selectedPlatform}
+              onSelectPlatform={setSelectedPlatform}
+            />
+            <OrderBySelector ordering={ordering} onChange={setOrdering} />
+          </HStack>
           <GameGrid
             selectedGenre={selectedGenre}
             selectedPlatform={selectedPlatform}
+            ordering={ordering}
           />
         </VStack>
       </GridItem>

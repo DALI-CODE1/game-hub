@@ -13,9 +13,14 @@ const GameCard = ({ game }: Props) => {
   return (
     <Card.Root width="300px" borderRadius={10} overflow="hidden">
       {/* 1. Header: for the Image */}
-      <Card.Header p={0}>
-        <Image src={getCroppedImageUrl(game.background_image)} alt={game.name} />
-      </Card.Header>
+      {game.background_image && (
+        <Card.Header p={0}>
+          <Image
+            src={getCroppedImageUrl(game.background_image)}
+            alt={game.name}
+          />
+        </Card.Header>
+      )}
       {/* 2. Body: For the Title or other game info */}
       <Card.Body>
         <Heading fontSize="2xl">

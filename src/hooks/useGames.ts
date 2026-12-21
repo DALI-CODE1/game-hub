@@ -11,19 +11,31 @@ export interface Platform {
 export interface Game {
   id: number;
   name: string;
-  background_image: string;
+  background_image: string | null;
   released: string;
   parent_platforms: { platform: Platform }[];
   rating: number;
   metacritic: number;
 }
 
+export type GameOrdering =
+  | ""
+  | "-added"
+  | "name"
+  | "-released"
+  | "-rating"
+  | "-metacritic";
+
 interface FetchGamesResponse {
   count: number;
   results: Game[];
 }
 
-const useGames = (genreId?: number, platformId?: number) => {
+const useGames = (
+  genreId?: number,
+  platformId?: number,
+  ordering: GameOrdering = "",
+) => {
   const [games, setGames] = useState<Game[]>([]);
   const [error, setError] = useState("");
   const [isLoading, setLoading] = useState(false);
@@ -35,7 +47,11 @@ const useGames = (genreId?: number, platformId?: number) => {
     setGames([]);
     apiClient
       .get<FetchGamesResponse>("/games", {
-        params: { genres: genreId, parent_platforms: platformId },
+        params: {
+          genres: genreId,
+          parent_platforms: platformId,
+          ordering: ordering || undefined,
+        },
         signal: controller.signal,
       })
       .then((res) => {
@@ -48,7 +64,7 @@ const useGames = (genreId?: number, platformId?: number) => {
         setLoading(false);
       });
     return () => controller.abort();
-  }, [genreId, platformId]);
+  }, [genreId, platformId, ordering]);
 
   return { games, error ,isLoading};
 };

@@ -28,12 +28,14 @@ function GenreList({ selectedGenre, onSelectGenre }: Props) {
       {genres.map((genre) => (
         <List.Item key={genre.id} paddingY="5px">
           <HStack>
-            <Image
-              boxSize="32px"
-              borderRadius={8}
-              src={getCroppedImageUrl(genre.image_background)}
-              alt={genre.name}
-            />
+            {genre.image_background && (
+              <Image
+                boxSize="32px"
+                borderRadius={8}
+                src={getCroppedImageUrl(genre.image_background)}
+                alt={genre.name}
+              />
+            )}
             <Button
               fontSize="lg"
               variant="plain"
