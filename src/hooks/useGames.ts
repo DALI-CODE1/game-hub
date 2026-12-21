@@ -23,7 +23,7 @@ interface FetchGamesResponse {
   results: Game[];
 }
 
-const useGames = (genreId?: number) => {
+const useGames = (genreId?: number, platformId?: number) => {
   const [games, setGames] = useState<Game[]>([]);
   const [error, setError] = useState("");
   const [isLoading, setLoading] = useState(false);
@@ -35,7 +35,7 @@ const useGames = (genreId?: number) => {
     setGames([]);
     apiClient
       .get<FetchGamesResponse>("/games", {
-        params: { genres: genreId },
+        params: { genres: genreId, parent_platforms: platformId },
         signal: controller.signal,
       })
       .then((res) => {
@@ -48,7 +48,7 @@ const useGames = (genreId?: number) => {
         setLoading(false);
       });
     return () => controller.abort();
-  }, [genreId]);
+  }, [genreId, platformId]);
 
   return { games, error ,isLoading};
 };

@@ -11,7 +11,7 @@ import { MdPhoneIphone } from "react-icons/md";
 import { GrGamepad } from "react-icons/gr";
 import { BsGlobe } from "react-icons/bs";
 import { Platform } from "../hooks/useGames";
-import { HStack, Icon } from "@chakra-ui/react";
+import { HStack } from "@chakra-ui/react";
 import { IconType } from "react-icons";
 
 interface Props {
@@ -32,10 +32,13 @@ const PlatformIconList = ({ platforms }: Props) => {
   };
 
   return (
-    <HStack marginY={1}>
-      {platforms.map((platform) => (
-        <Icon key={platform.id} as={iconMap[platform.slug]} color="gray.500" />
-      ))}
+    <HStack marginY={1} color="gray.500">
+      {platforms.map((platform) => {
+        const PlatformIcon = iconMap[platform.slug];
+        if (!PlatformIcon) return null;
+
+        return <PlatformIcon key={platform.id} />;
+      })}
     </HStack>
   );
 };
