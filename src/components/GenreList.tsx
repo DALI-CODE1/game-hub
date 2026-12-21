@@ -18,7 +18,8 @@ function GenreList({ selectedGenre, onSelectGenre }: Props) {
       <List.Item paddingY="5px">
         <Button
           fontSize="lg"
-          variant={selectedGenre ? "plain" : "solid"}
+          variant="plain"
+          fontWeight={selectedGenre ? "normal" : "bold"}
           onClick={() => onSelectGenre(null)}
         >
           All genres
@@ -35,7 +36,8 @@ function GenreList({ selectedGenre, onSelectGenre }: Props) {
             />
             <Button
               fontSize="lg"
-              variant={selectedGenre?.id === genre.id ? "solid" : "plain"}
+              variant="plain"
+              fontWeight={selectedGenre?.id === genre.id ? "bold" : "normal"}
               onClick={() => onSelectGenre(genre)}
             >
               {genre.name}
