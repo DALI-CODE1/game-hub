@@ -10,13 +10,20 @@ interface Props {
   selectedGenre: Genre | null;
   selectedPlatform: Platform | null;
   ordering: GameOrdering;
+  searchText: string;
 }
 
-const GameGrid = ({ selectedGenre, selectedPlatform, ordering }: Props) => {
+const GameGrid = ({
+  selectedGenre,
+  selectedPlatform,
+  ordering,
+  searchText,
+}: Props) => {
   const { games, error, isLoading } = useGames(
     selectedGenre?.id,
     selectedPlatform?.id,
     ordering,
+    searchText,
   );
   const skeletons = [1, 2, 3, 4, 5, 6, 7, 8 , 9 , 10 , 11 , 12 ,13 ,14 , 15 , 16 , 17 , 18 , 19 , 20 , 21 , 23 , 24 , 25 , 26 ,27 , 28 , 29];
 

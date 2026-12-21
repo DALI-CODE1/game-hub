@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Grid, GridItem, HStack, VStack } from "@chakra-ui/react";
 import NavBar from "./components/NavBar";
 import GameGrid from "./components/GameGrid";
@@ -14,6 +14,17 @@ const App = () => {
     null,
   );
   const [ordering, setOrdering] = useState<GameOrdering>("");
+  const [searchText, setSearchText] = useState("");
+  const [debouncedSearchText, setDebouncedSearchText] = useState("");
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(
+      () => setDebouncedSearchText(searchText.trim()),
+      300,
+    );
+    return () => window.clearTimeout(timeoutId);
+  }, [searchText]);
+
   return (
     <Grid
       templateAreas={{
@@ -22,7 +33,7 @@ const App = () => {
       }}
     >
       <GridItem area="nav">
-        <NavBar />
+        <NavBar searchText={searchText} onSearchTextChange={setSearchText} />
       </GridItem>
       <GridItem
         area="aside"
@@ -47,6 +58,7 @@ const App = () => {
             selectedGenre={selectedGenre}
             selectedPlatform={selectedPlatform}
             ordering={ordering}
+            searchText={debouncedSearchText}
           />
         </VStack>
       </GridItem>

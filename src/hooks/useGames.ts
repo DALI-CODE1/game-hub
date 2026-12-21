@@ -35,6 +35,7 @@ const useGames = (
   genreId?: number,
   platformId?: number,
   ordering: GameOrdering = "",
+  searchText = "",
 ) => {
   const [games, setGames] = useState<Game[]>([]);
   const [error, setError] = useState("");
@@ -51,6 +52,7 @@ const useGames = (
           genres: genreId,
           parent_platforms: platformId,
           ordering: ordering || undefined,
+          search: searchText || undefined,
         },
         signal: controller.signal,
       })
@@ -64,7 +66,7 @@ const useGames = (
         setLoading(false);
       });
     return () => controller.abort();
-  }, [genreId, platformId, ordering]);
+  }, [genreId, platformId, ordering, searchText]);
 
   return { games, error ,isLoading};
 };

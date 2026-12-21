@@ -1,16 +1,29 @@
-import { HStack, Image, Text,Spacer } from '@chakra-ui/react'
-import logo from '../assets/logo.webp'
-import { ColorModeButton } from "./ui/color-mode"
+import { HStack, Image, Input, Spacer, Text } from "@chakra-ui/react";
+import logo from "../assets/logo.webp";
+import { ColorModeButton } from "./ui/color-mode";
 
-const NavBar = () => {
-  return (
-    <HStack w="100%" p={4}>
-        <Image src={logo} boxSize='60px'/>
-        <Text>NavBar</Text>
-        <Spacer/>
-        <ColorModeButton />
-    </HStack>
-  )
+interface Props {
+  searchText: string;
+  onSearchTextChange: (searchText: string) => void;
 }
 
-export default NavBar
+const NavBar = ({ searchText, onSearchTextChange }: Props) => {
+  return (
+    <HStack width="100%" padding={4}>
+      <Image src={logo} boxSize="60px" />
+      <Text>NavBar</Text>
+      <Input
+        flex={1}
+        minWidth={0}
+        maxWidth="600px"
+        placeholder="Search games..."
+        value={searchText}
+        onChange={(event) => onSearchTextChange(event.target.value)}
+      />
+      <Spacer />
+      <ColorModeButton />
+    </HStack>
+  );
+};
+
+export default NavBar;
