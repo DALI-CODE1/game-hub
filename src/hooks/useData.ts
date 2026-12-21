@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import apiClient from "../services/api-client";
 import { CanceledError } from "axios";
 
@@ -22,6 +21,7 @@ const useData = <T>(endpoint: string) => {
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
+    setError("");
 
     apiClient
       .get<FetchResponse<T>>(endpoint, { signal: controller.signal })
@@ -36,7 +36,7 @@ const useData = <T>(endpoint: string) => {
       });
 
     return () => controller.abort();
-  }, []);
+  }, [endpoint]);
 
   return { data, error, isLoading };
 };

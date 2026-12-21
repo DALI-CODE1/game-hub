@@ -1,8 +1,16 @@
 import axios from "axios";
 
-export default axios.create({
-    baseURL:"https://api.rawg.io/api",
-    params:{
-        key:'e06132f88e634a16a3d7557c67f2111c'
-    }
-})
+const apiKey = import.meta.env.VITE_RAWG_API_KEY?.trim();
+
+if (!apiKey) {
+  throw new Error(
+    "Missing VITE_RAWG_API_KEY. Add it to .env.local or your hosting environment variables.",
+  );
+}
+
+const apiClient = axios.create({
+  baseURL: "https://api.rawg.io/api",
+  params: { key: apiKey },
+});
+
+export default apiClient;

@@ -1,12 +1,18 @@
-import { Provider } from "./components/ui/provider"
-import React from "react"
-import ReactDOM from "react-dom/client"
-import App from "./App"
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import { Provider } from "./components/ui/provider";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
+const rootElement = document.getElementById("root");
+
+if (!rootElement) {
+  throw new Error('Root element "#root" was not found.');
+}
+
+createRoot(rootElement).render(
+  <StrictMode>
     <Provider>
       <App />
     </Provider>
-  </React.StrictMode>,
-)
+  </StrictMode>,
+);

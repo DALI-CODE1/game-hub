@@ -1,4 +1,4 @@
-import { HStack, Image, List, Spinner, Button } from "@chakra-ui/react";
+import { Button, HStack, Image, List, Spinner, Text } from "@chakra-ui/react";
 import useData, { type Genre } from "@/hooks/useData";
 import getCroppedImageUrl from "@/services/image-url";
 
@@ -11,7 +11,7 @@ function GenreList({ selectedGenre, onSelectGenre }: Props) {
   const { data: genres, error, isLoading } = useData<Genre>("/genres");
 
   if (isLoading) return <Spinner />;
-  if (error) return null;
+  if (error) return <Text color="red.500">{error}</Text>;
 
   return (
     <List.Root>

@@ -10,9 +10,9 @@ import {
 import { MdPhoneIphone } from "react-icons/md";
 import { GrGamepad } from "react-icons/gr";
 import { BsGlobe } from "react-icons/bs";
-import { Platform } from "../hooks/useGames";
 import { HStack } from "@chakra-ui/react";
-import { IconType } from "react-icons";
+import type { Platform } from "../hooks/useGames";
+import type { IconType } from "react-icons";
 
 interface Props {
   platforms: Platform[];

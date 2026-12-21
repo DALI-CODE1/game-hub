@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import apiClient from "../services/api-client";
 import { CanceledError } from "axios";
 
@@ -12,10 +12,10 @@ export interface Game {
   id: number;
   name: string;
   background_image: string | null;
-  released: string;
-  parent_platforms: { platform: Platform }[];
+  released: string | null;
+  parent_platforms: { platform: Platform }[] | null;
   rating: number;
-  metacritic: number;
+  metacritic: number | null;
 }
 
 export type GameOrdering =
@@ -68,7 +68,7 @@ const useGames = (
     return () => controller.abort();
   }, [genreId, platformId, ordering, searchText]);
 
-  return { games, error ,isLoading};
+  return { games, error, isLoading };
 };
 
 export default useGames;
